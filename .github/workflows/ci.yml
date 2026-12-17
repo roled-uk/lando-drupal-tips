@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress "**/*.md"
+          fail: true
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: '**/*.md'
+      - name: Parse example YAML
+        run: python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" examples/.lando.yml

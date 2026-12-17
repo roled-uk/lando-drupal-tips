@@ -1,0 +1,16 @@
+name: Tip is wrong or outdated
+description: Report guidance that needs correcting.
+title: "Correct: "
+body:
+  - type: textarea
+    id: tip
+    attributes:
+      label: Which tip is wrong and why?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification and versions
+    validations:
+      required: true

@@ -1,0 +1,6 @@
+{
+  // Guide prose and commands use long lines.
+  "MD013": false,
+  // The pull request template starts with a second-level section heading.
+  "MD041": false
+}

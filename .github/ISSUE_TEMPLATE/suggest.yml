@@ -1,0 +1,16 @@
+name: Suggest a tip
+description: Suggest a verified practical tip.
+title: "Tip: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Symptom, cause and fix
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification and versions
+    validations:
+      required: true
